@@ -1,0 +1,11 @@
+# duc — in-process libFuzzer harness over the database "info" read path
+# (duc_open + duc_get_report, i.e. the exact code path of `duc info -d <file>`).
+# Target name "duc" is preserved from the original integration so run history isn't orphaned.
+project: duc
+target: duc
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/duc/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_duc
+    libfuzzer: true
